@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Supply & fit oak porches and staircase oak cladding. Bespoke joinery, tidy installs, quick quotes." />
+  <title>EcobuildTime | Oak Porches & Staircase Cladding</title>
+
+  <style>
+    :root{
+      --brand:#12323A;
+      --brand2:#B07B4A;
+      --ink:#0c0f12;
+      --muted:#5b6772;
+      --bg:#ffffff;
+      --bg2:#f6f3ef;
+      --card:#ffffff;
+      --line:#e7e2db;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+
+      --phone:"+447576363340";
+      --email:"ecobuildtime@gmail.com";
+      --service-area:"Chester • Wirral • Liverpool • North West";
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--ink); background:var(--bg); line-height:1.55}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{width:min(1100px, 92vw); margin:0 auto}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom:1px solid rgba(231,226,219,.8)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.2px}
+    .mark{width:36px;height:36px;border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow: var(--shadow)}
+    .logo small{display:block; font-size:13px; color:var(--muted); font-weight:750; margin-top:2px}
+
+    nav ul{list-style:none; display:flex; gap:18px; padding:0; margin:0; align-items:center}
+    nav a{font-weight:750; color:#263038}
+    nav a:hover{color:var(--brand)}
+
+    .btn{display:inline-flex; align-items:center; justify-content:center; padding:12px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); box-shadow: 0 8px 18px rgba(0,0,0,.06); font-weight:850; gap:10px; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+    .btn:hover{transform: translateY(-1px); border-color:#d8d0c6; box-shadow: 0 12px 26px rgba(0,0,0,.08)}
+    .btn.primary{background: linear-gradient(135deg, var(--brand), #1a4a55); color:white; border-color:transparent}
+    .btn.primary:hover{box-shadow: 0 16px 30px rgba(18,50,58,.22)}
+
+    .menu-btn{display:none}
+    .mobile{display:none; padding:0 0 14px}
+    .mobile.open{display:block}
+    .mobile a{display:block; padding:12px 0; border-top:1px solid rgba(231,226,219,.8); font-weight:750; color:#263038}
+
+    /* Hero */
+    .hero{
+      padding:54px 0 26px;
+      background:
+        radial-gradient(1200px 500px at 20% -10%, rgba(176,123,74,.20), transparent 60%),
+        radial-gradient(900px 400px at 80% 0%, rgba(18,50,58,.16), transparent 55%),
+        linear-gradient(180deg, #ffffff, var(--bg2));
+      border-bottom:1px solid var(--line);
+    }
+    .hero-grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:26px; align-items:stretch}
+    .badge{display:inline-flex; gap:10px; align-items:center; padding:8px 12px; border:1px solid var(--line); background:rgba(255,255,255,.7); border-radius:999px; font-weight:800; color:#2b343b}
+    .dot{width:10px;height:10px;border-radius:50%; background:var(--brand2)}
+    h1{font-size: clamp(30px, 4vw, 48px); line-height:1.1; margin:14px 0 12px}
+    .lead{font-size: 18px; color:var(--muted); max-width: 56ch}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+
+    .hero-card{
+      background: rgba(255,255,255,.9);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      position:relative;
+      overflow:hidden;
+      min-height: 240px;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-80px -60px auto auto;
+      width:240px; height:240px;
+      background: radial-gradient(circle at 30% 30%, rgba(176,123,74,.35), transparent 60%);
+      transform: rotate(12deg);
+    }
+
+    .kpis{display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:8px}
+    .kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px}
+    .kpi strong{display:block; font-size:18px}
+    .kpi span{display:block; color:var(--muted); font-weight:700; font-size:13px; margin-top:2px}
+
+    /* Sections */
+    section{padding:44px 0}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap}
+    h2{margin:0; font-size: clamp(22px, 2.6vw, 34px)}
+    .sub{margin:0; color:var(--muted); max-width: 70ch}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    .card{background:var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:18px; box-shadow: 0 10px 24px rgba(0,0,0,.06)}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+
+    .icon{width:42px;height:42px; border-radius:14px; display:grid; place-items:center; background: linear-gradient(135deg, rgba(18,50,58,.14), rgba(176,123,74,.18)); border:1px solid rgba(231,226,219,.9); margin-bottom:10px}
+    .icon svg{width:22px; height:22px}
+
+    /* Gallery */
+    .gallery{background: var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+    .gallery-top{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+    .tabs{display:flex; gap:10px; flex-wrap:wrap}
+    .tab{padding:10px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font-weight:900; cursor:pointer}
+    .tab[aria-selected="true"]{background: linear-gradient(135deg, rgba(18,50,58,.12), rgba(176,123,74,.14)); border-color:#d9d0c7}
+    .gallery-panel{display:none}
+    .gallery-panel.active{display:block}
+
+    .gallery-grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:12px}
+    .ph{border-radius:18px; border:1px solid rgba(231,226,219,.9); overflow:hidden; background:#fff; box-shadow:0 10px 24px rgba(0,0,0,.06); position:relative; min-height:180px; cursor:zoom-in}
+    .ph img{width:100%; height:100%; object-fit:cover}
+    .ph .label{position:absolute; left:12px; bottom:12px; background: rgba(255,255,255,.86); border:1px solid var(--line); padding:8px 10px; border-radius:999px; font-weight:900; font-size:13px}
+    .ph.big{grid-column: span 7}
+    .ph.mid{grid-column: span 5}
+    .ph.sm{grid-column: span 4}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background: rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:22px; z-index:1000}
+    .lightbox.open{display:flex}
+    .lightbox-card{width:min(1100px, 96vw); background:#0b0f12; border-radius: 18px; border:1px solid rgba(255,255,255,.14); overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45)}
+    .lightbox-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; color: rgba(255,255,255,.9); background: rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.12)}
+    .lightbox-title{font-weight:900; font-size:14px}
+    .xbtn{border:1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color:#fff; padding:8px 10px; border-radius:12px; cursor:pointer; font-weight:900}
+    .lightbox-img{width:100%; height:auto; display:block; background:#0b0f12}
+
+    /* Before/After slider */
+    .ba{grid-column: span 12; border-radius: 18px; border:1px solid rgba(231,226,219,.9); background:#fff; box-shadow: 0 10px 24px rgba(0,0,0,.06); overflow:hidden; padding:14px}
+    .ba-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+    .ba-head h3{margin:0; font-size:18px}
+    .ba-head p{margin:0; color:var(--muted)}
+    .ba-wrap{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#000; height:min(520px, 56vw); max-height:560px}
+    .ba-wrap img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    .ba-after{clip-path: inset(0 0 0 50%)}
+    .ba-handle{position:absolute; top:0; bottom:0; left:50%; width:2px; background: rgba(255,255,255,.95); transform: translateX(-1px); pointer-events:none}
+    .ba-knob{position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); width:44px; height:44px; border-radius: 999px; background: rgba(255,255,255,.92); border:1px solid rgba(0,0,0,.12); display:grid; place-items:center; pointer-events:none; font-weight:900}
+    .ba-range{width:min(520px, 100%)}
+    .ba-badges{position:absolute; left:12px; top:12px; display:flex; gap:8px}
+    .ba-badge{padding:6px 10px; border-radius:999px; font-weight:900; font-size:12px; background: rgba(255,255,255,.88); border:1px solid rgba(0,0,0,.10)}
+
+    /* Contact */
+    .contact{background: radial-gradient(900px 380px at 20% 0%, rgba(18,50,58,.14), transparent 60%), radial-gradient(900px 420px at 80% 10%, rgba(176,123,74,.18), transparent 60%), #ffffff;}
+    .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:16px; align-items:start}
+    .mini{display:flex; gap:12px; align-items:flex-start}
+    .mini .bubble{width:40px; height:40px; border-radius:14px; background: rgba(176,123,74,.16); border:1px solid var(--line); display:grid; place-items:center}
+    form{display:grid; gap:10px}
+    input, textarea{width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--line); font:inherit; background:#fff}
+    textarea{min-height:110px; resize:vertical}
+    .split{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+
+    footer{padding:26px 0; border-top:1px solid var(--line); background:#0b161a; color: rgba(255,255,255,.82)}
+    footer a{color:#fff}
+    .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
+    .small{font-size:13px; color: rgba(255,255,255,.68)}
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .contact-grid{grid-template-columns: 1fr}
+      .ph.big, .ph.mid, .ph.sm{grid-column: span 12}
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width: 520px){
+      .kpis{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="logo" href="#top" aria-label="Home">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <div><!-- EDIT TEXT -->EcobuildTime</div>
+            <small><!-- EDIT TEXT -->Supply & Fit • Oak Porches • Staircase Cladding</small>
+          </div>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex; gap:10px; align-items:center">
+          <a class="btn" href="#contact">Get a Quote</a>
+          <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mobile" aria-label="Mobile">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge"><span class="dot" aria-hidden="true"></span> Local supply & fit in <span id="serviceArea"></span></div>
+            <h1><!-- EDIT TEXT -->Oak porches and staircase cladding — supplied and fitted with a tidy finish.</h1>
+            <p class="lead"><!-- EDIT TEXT -->We supply and fit bespoke oak porches and oak staircase cladding. Clear quotes, quality materials, and neat workmanship.</p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="#contact">Request a Quote</a>
+              <a class="btn" id="phoneBtn" href="#">Call</a>
+              <a class="btn" id="whatsBtn" href="#">WhatsApp</a>
+              <a class="btn" id="emailBtn" href="#">Email</a>
+            </div>
+
+            <p style="margin:12px 0 0; color:var(--muted); font-weight:700">✔ Fast quotes • ✔ Clean installs • ✔ Finish options (natural / oiled / stained)</p>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick info">
+            <h3 style="margin:0">What we do</h3>
+            <p style="margin:0; color:var(--muted)"><!-- EDIT TEXT -->Supply & fit packages for oak porches and staircase cladding — from measurement to final finish.</p>
+
+            <div class="kpis" aria-label="Highlights">
+              <div class="kpi"><strong>Oak porches</strong><span>frames • glazing options</span></div>
+              <div class="kpi"><strong>Stair cladding</strong><span>treads • risers • trims</span></div>
+              <div class="kpi"><strong>Details</strong><span>neat joinery • sealing</span></div>
+            </div>
+
+            <div class="card" style="padding:14px; margin-top:auto">
+              <h3 style="margin:0 0 6px">Quote checklist</h3>
+              <p style="margin:0; color:var(--muted)">Send photos + rough measurements. We’ll reply with options and pricing.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><!-- EDIT TEXT -->Services</h2>
+            <p class="sub"><!-- EDIT TEXT -->Supply-only or supply & fit. Oak porches, staircase cladding, handrails, trims and finishing.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /><path d="M9 20v-6h6v6" />
+              </svg>
+            </div>
+            <h3><!-- EDIT TEXT -->Oak Porch Supply & Fit</h3>
+            <p><!-- EDIT TEXT -->Bespoke porch frames, posts, braces, glazing options and trims — designed to suit your property.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V4h16v16" /><path d="M8 20V8h8v12" /><path d="M4 12h16" />
+              </svg>
+            </div>
+            <h3><!-- EDIT TEXT -->Staircase Oak Cladding</h3>
+            <p><!-- EDIT TEXT -->Oak cladding to treads, risers and stringers for a premium look without full staircase replacement.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18" /><path d="M7 20V10l5-4 5 4v10" /><path d="M9 12h6" />
+              </svg>
+            </div>
+            <h3><!-- EDIT TEXT -->Oak Features & Joinery</h3>
+            <p><!-- EDIT TEXT -->Handrails, trims, skirting and bespoke oak details — clean lines and tidy joinery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <div class="container">
+        <div class="gallery-top">
+          <div>
+            <h2><!-- EDIT TEXT -->Gallery</h2>
+            <p class="sub"><!-- EDIT TEXT -->Two galleries + full-screen lightbox. Update photos by replacing files in the images folder.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Gallery tabs">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="panel-porches" id="tab-porches" type="button">Oak Porches</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-stairs" id="tab-stairs" type="button">Staircase Cladding</button>
+          </div>
+        </div>
+
+        <div id="panel-porches" class="gallery-panel active" role="tabpanel" aria-labelledby="tab-porches">
+          <div class="section-head" style="margin-top:0">
+            <p class="sub"><!-- EDIT TEXT -->Oak porch frames, glazing options, details, and finished installs.</p>
+            <a class="btn" href="#contact">Get a porch quote</a>
+          </div>
+
+          <div class="gallery-grid" aria-label="Oak Porches gallery">
+            <!-- EDIT IMAGES: replace files in /images or change the filenames below -->
+            <figure class="ph big" data-full="images/porch-1.jpg" data-title="Porch — side view"><img src="images/porch-1.jpg" alt="Oak porch 1" loading="lazy" /><figcaption class="label">Side view</figcaption></figure>
+            <figure class="ph mid" data-full="images/porch-2.jpg" data-title="Porch — front view"><img src="images/porch-2.jpg" alt="Oak porch 2" loading="lazy" /><figcaption class="label">Front view</figcaption></figure>
+            <figure class="ph sm" data-full="images/porch-3.jpg" data-title="Porch — build"><img src="images/porch-3.jpg" alt="Oak porch 3" loading="lazy" /><figcaption class="label">Build</figcaption></figure>
+            <figure class="ph sm" data-full="images/porch-4.jpg" data-title="Porch — angle"><img src="images/porch-4.jpg" alt="Oak porch 4" loading="lazy" /><figcaption class="label">Angle</figcaption></figure>
+            <figure class="ph sm" data-full="images/porch-5.jpg" data-title="Porch — finished"><img src="images/porch-5.jpg" alt="Oak porch 5" loading="lazy" /><figcaption class="label">Finished</figcaption></figure>
+          </div>
+        </div>
+
+        <div id="panel-stairs" class="gallery-panel" role="tabpanel" aria-labelledby="tab-stairs">
+          <div class="section-head" style="margin-top:0">
+            <p class="sub"><!-- EDIT TEXT -->Two before/after sliders + staircase project photos.</p>
+            <a class="btn" href="#contact">Get a staircase quote</a>
+          </div>
+
+          <div class="ba" aria-label="Before and after slider 1">
+            <div class="ba-head">
+              <div>
+                <h3><!-- EDIT TEXT -->Before / After — Staircase cladding (Project 1)</h3>
+                <p><!-- EDIT TEXT -->Drag the slider to compare.</p>
+              </div>
+              <input class="ba-range" id="baRange1" type="range" min="0" max="100" value="50" aria-label="Before/After slider 1" />
+            </div>
+
+            <div class="ba-wrap" id="baWrap1">
+              <!-- EDIT IMAGES -->
+              <img class="ba-before" src="images/stairs1-before.jpg" alt="Staircase before (project 1)" loading="lazy" />
+              <img class="ba-after" id="baAfter1" src="images/stairs1-after.jpg" alt="Staircase after (project 1)" loading="lazy" />
+              <div class="ba-badges" aria-hidden="true"><span class="ba-badge">BEFORE</span><span class="ba-badge">AFTER</span></div>
+              <div class="ba-handle" id="baHandle1"></div>
+              <div class="ba-knob" id="baKnob1" aria-hidden="true">⇆</div>
+            </div>
+          </div>
+
+          <div class="ba" aria-label="Before and after slider 2" style="margin-top:14px">
+            <div class="ba-head">
+              <div>
+                <h3><!-- EDIT TEXT -->Before / After — Staircase cladding (Project 2)</h3>
+                <p><!-- EDIT TEXT -->Drag the slider to compare.</p>
+              </div>
+              <input class="ba-range" id="baRange2" type="range" min="0" max="100" value="50" aria-label="Before/After slider 2" />
+            </div>
+
+            <div class="ba-wrap" id="baWrap2">
+              <!-- EDIT IMAGES -->
+              <img class="ba-before" src="images/stairs2-before.jpg" alt="Staircase before (project 2)" loading="lazy" />
+              <img class="ba-after" id="baAfter2" src="images/stairs2-after.jpg" alt="Staircase after (project 2)" loading="lazy" />
+              <div class="ba-badges" aria-hidden="true"><span class="ba-badge">BEFORE</span><span class="ba-badge">AFTER</span></div>
+              <div class="ba-handle" id="baHandle2"></div>
+              <div class="ba-knob" id="baKnob2" aria-hidden="true">⇆</div>
+            </div>
+          </div>
+
+          <div class="gallery-grid" aria-label="Staircase gallery" style="margin-top:14px">
+            <!-- EDIT IMAGES: 4 staircase project images -->
+            <figure class="ph mid" data-full="images/stairs-1.jpg" data-title="Staircase project 1"><img src="images/stairs-1.jpg" alt="Staircase project 1" loading="lazy" /><figcaption class="label">Project</figcaption></figure>
+            <figure class="ph mid" data-full="images/stairs-2.jpg" data-title="Staircase project 2"><img src="images/stairs-2.jpg" alt="Staircase project 2" loading="lazy" /><figcaption class="label">Project</figcaption></figure>
+            <figure class="ph sm" data-full="images/stairs-3.jpg" data-title="Staircase project 3"><img src="images/stairs-3.jpg" alt="Staircase project 3" loading="lazy" /><figcaption class="label">Project</figcaption></figure>
+            <figure class="ph sm" data-full="images/stairs-4.jpg" data-title="Staircase project 4"><img src="images/stairs-4.jpg" alt="Staircase project 4" loading="lazy" /><figcaption class="label">Project</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-top">
+          <div class="lightbox-title" id="lightboxTitle">Photo</div>
+          <button class="xbtn" id="lightboxClose" type="button" aria-label="Close">✕</button>
+        </div>
+        <img class="lightbox-img" id="lightboxImg" alt="" />
+      </div>
+    </div>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><!-- EDIT TEXT -->Contact</h2>
+            <p class="sub"><!-- EDIT TEXT -->Call, WhatsApp or email. Attach photos for the fastest quote.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3 style="margin:0 0 12px">Contact details</h3>
+            <div class="mini"><div class="bubble" aria-hidden="true">☎</div><div><p style="margin:0"><strong>Phone:</strong> <a id="phoneInline" href="#"></a></p><p style="margin:6px 0 0; color:var(--muted); font-weight:700">Call or WhatsApp</p></div></div>
+            <hr style="border:none; border-top:1px solid var(--line); margin:14px 0" />
+            <div class="mini"><div class="bubble" aria-hidden="true">💬</div><div><p style="margin:0"><strong>WhatsApp:</strong> <a id="whatsInline" href="#">Chat on WhatsApp</a></p><p style="margin:6px 0 0; color:var(--muted); font-weight:700">Send photos & measurements</p></div></div>
+            <hr style="border:none; border-top:1px solid var(--line); margin:14px 0" />
+            <div class="mini"><div class="bubble" aria-hidden="true">✉</div><div><p style="margin:0"><strong>Email:</strong> <a id="emailInline" href="#"></a></p><p style="margin:6px 0 0; color:var(--muted); font-weight:700">We reply with next steps</p></div></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 12px">Message us</h3>
+            <form id="quoteForm">
+              <div class="split">
+                <label><span style="display:block; font-size:13px; color:var(--muted); font-weight:750">Your name</span><input required name="name" placeholder="John Smith" /></label>
+                <label><span style="display:block; font-size:13px; color:var(--muted); font-weight:750">Postcode</span><input name="postcode" placeholder="CH1" /></label>
+              </div>
+              <div class="split">
+                <label><span style="display:block; font-size:13px; color:var(--muted); font-weight:750">Phone</span><input name="phone" placeholder="Your number" /></label>
+                <label><span style="display:block; font-size:13px; color:var(--muted); font-weight:750">Email</span><input required type="email" name="reply" placeholder="you@email.com" /></label>
+              </div>
+              <label><span style="display:block; font-size:13px; color:var(--muted); font-weight:750">Message</span><textarea required name="message" placeholder="Example: Oak porch supply & fit (approx width 1.8m). Photos attached. Prefer natural oil finish."></textarea></label>
+              <button class="btn primary" type="submit">Send enquiry</button>
+              <p style="margin:0; font-size:13px; color:var(--muted); font-weight:700">This opens your email app (no server needed). Attach photos to the email.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <div style="font-weight:950">EcobuildTime</div>
+          <div class="small">© <span id="year"></span> • Oak Porches • Staircase Oak Cladding</div>
+        </div>
+        <div class="small"><a href="#top">Back to top</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const css = getComputedStyle(document.documentElement);
+    const phone = css.getPropertyValue('--phone').trim().replace(/^"|"$/g,'');
+    const email = css.getPropertyValue('--email').trim().replace(/^"|"$/g,'');
+    const area  = css.getPropertyValue('--service-area').trim().replace(/^"|"$/g,'');
+
+    const phoneHref = phone ? `tel:${phone.replace(/\s+/g,'')}` : '#';
+    const whatsHref = phone ? `https://wa.me/${phone.replace(/\D/g,'')}` : '#';
+    const emailHref = email ? `mailto:${email}` : '#';
+
+    const phoneBtn = document.getElementById('phoneBtn');
+    const whatsBtn = document.getElementById('whatsBtn');
+    const emailBtn = document.getElementById('emailBtn');
+    if (phoneBtn) phoneBtn.href = phoneHref;
+    if (whatsBtn) whatsBtn.href = whatsHref;
+    if (emailBtn) emailBtn.href = emailHref;
+
+    const phoneInline = document.getElementById('phoneInline');
+    const whatsInline = document.getElementById('whatsInline');
+    const emailInline = document.getElementById('emailInline');
+    if (phoneInline){ phoneInline.href = phoneHref; phoneInline.textContent = phone; }
+    if (whatsInline){ whatsInline.href = whatsHref; }
+    if (emailInline){ emailInline.href = emailHref; emailInline.textContent = email; }
+
+    const serviceArea = document.getElementById('serviceArea');
+    if (serviceArea) serviceArea.textContent = area;
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu){
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }));
+    }
+
+    // Tabs
+    const tabPorches = document.getElementById('tab-porches');
+    const tabStairs = document.getElementById('tab-stairs');
+    const panelPorches = document.getElementById('panel-porches');
+    const panelStairs = document.getElementById('panel-stairs');
+
+    function setTab(which){
+      const porches = which === 'porches';
+      tabPorches?.setAttribute('aria-selected', String(porches));
+      tabStairs?.setAttribute('aria-selected', String(!porches));
+      panelPorches?.classList.toggle('active', porches);
+      panelStairs?.classList.toggle('active', !porches);
+    }
+    tabPorches?.addEventListener('click', () => setTab('porches'));
+    tabStairs?.addEventListener('click', () => setTab('stairs'));
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const lbClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, title){
+      if (!lightbox || !lbImg) return;
+      lbImg.src = src;
+      lbImg.alt = title || '';
+      if (lbTitle) lbTitle.textContent = title || 'Photo';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(){
+      if (!lightbox || !lbImg) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+    lbClose?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    document.querySelectorAll('.ph[data-full]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const src = el.getAttribute('data-full') || '';
+        const title = el.getAttribute('data-title') || el.querySelector('figcaption')?.textContent || 'Photo';
+        if (src) openLightbox(src, title);
+      });
+    });
+
+    // Before/After sliders (2x)
+    function setupBASlider(rangeId, afterId, handleId, knobId){
+      const range = document.getElementById(rangeId);
+      const after = document.getElementById(afterId);
+      const handle = document.getElementById(handleId);
+      const knob = document.getElementById(knobId);
+
+      function setBA(val){
+        const v = Math.max(0, Math.min(100, Number(val)));
+        if (after) after.style.clipPath = `inset(0 0 0 ${v}%)`;
+        if (handle) handle.style.left = `${v}%`;
+        if (knob) knob.style.left = `${v}%`;
+      }
+
+      if (range){
+        setBA(range.value);
+        range.addEventListener('input', (e) => setBA(e.target.value));
+      }
+    }
+
+    setupBASlider('baRange1','baAfter1','baHandle1','baKnob1');
+    setupBASlider('baRange2','baAfter2','baHandle2','baKnob2');
+
+    // Contact form (mailto)
+    document.getElementById('quoteForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const subject = encodeURIComponent('Quote request — Oak porch / Staircase cladding');
+      const body = encodeURIComponent(
+        `Name: ${fd.get('name') || ''}\n` +
+        `Postcode: ${fd.get('postcode') || ''}\n` +
+        `Phone: ${fd.get('phone') || ''}\n` +
+        `Reply email: ${fd.get('reply') || ''}\n\n` +
+        `${fd.get('message') || ''}\n\n` +
+        `Photos: (attach to this email if possible)\n`
+      );
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
